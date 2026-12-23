@@ -1,5 +1,5 @@
 
-name: My First GitHub Actions
+name: Java Maven CI Pipeline
 
 on:
   push:
@@ -9,12 +9,19 @@ on:
   workflow_dispatch:
 
 jobs:
-  first-job:
+  build:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Code
+      - name: Checkout Source Code
         uses: actions/checkout@v4
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
 
       - name: Check Java
         run: java -version
@@ -22,12 +29,8 @@ jobs:
       - name: Check Maven
         run: mvn -version
 
-      - name: Check Docker
-        run: docker --version
+      - name: Build and Test
+        run: mvn clean verify
 
-      - name: Print Message
-        run: echo "GitHub Actions is working!"
-
-      - name: disk usage check
-        run: df -h
-          
+      - name: Success Message
+        run: echo "Java CI Pipeline Successful!"
