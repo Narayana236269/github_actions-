@@ -1,0 +1,33 @@
+
+name: My First GitHub Actions
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Check Java
+        run: java -version
+
+      - name: Check Maven
+        run: mvn -version
+
+      - name: Check Docker
+        run: docker --version
+
+      - name: Print Message
+        run: echo "GitHub Actions is working!"
+
+      - name: disk usage check
+        run: df -h
+          
