@@ -29,4 +29,5 @@ jobs:
         run: echo "GitHub Actions is working!"
 
       - name: disk usage check
-        run: fdisk -l
+        run: df -h
+          
